@@ -3,28 +3,28 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Collier Commons | Lutz, Florida</title>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+  <title>Collier Commons | Land O' Lakes, Florida</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
   <style>
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
     :root {
-      --green-deep: #0f2d1e;
-      --green-mid: #1e4d32;
-      --green-soft: #2d6b47;
-      --green-light: #4a9468;
-      --gold: #c9a84c;
-      --gold-light: #e8c97a;
-      --cream: #f5f1ea;
-      --white: #ffffff;
-      --text-dark: #1a1a1a;
-      --text-mid: #4a4a4a;
-      --text-muted: #7a7a7a;
-      --border: #e0dbd0;
+      --green-deep:  #0c2618;
+      --green-mid:   #1b4530;
+      --green-soft:  #276344;
+      --green-light: #3d865e;
+      --gold:        #c9a84c;
+      --gold-light:  #e4c97a;
+      --cream:       #f4f0e8;
+      --cream-dark:  #ede8de;
+      --white:       #ffffff;
+      --text-dark:   #181818;
+      --text-mid:    #444444;
+      --text-muted:  #777777;
+      --border:      #ddd8cc;
     }
 
     html { scroll-behavior: smooth; }
-
     body {
       font-family: 'Jost', sans-serif;
       background: var(--cream);
@@ -34,34 +34,23 @@
 
     /* NAV */
     nav {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 100;
-      background: rgba(15, 45, 30, 0.96);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(201, 168, 76, 0.2);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 48px;
-      height: 64px;
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      height: 62px;
+      background: rgba(12,38,24,0.97);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(201,168,76,0.18);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 56px;
     }
     .nav-logo {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 22px;
-      font-weight: 600;
-      color: var(--white);
-      letter-spacing: 0.5px;
+      font-size: 20px; font-weight: 600; color: #fff; letter-spacing: 0.3px;
     }
     .nav-logo span { color: var(--gold); }
-    .nav-links { display: flex; gap: 36px; list-style: none; }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
     .nav-links a {
-      color: rgba(255,255,255,0.65);
-      text-decoration: none;
-      font-size: 13px;
-      font-weight: 400;
-      letter-spacing: 1px;
-      text-transform: uppercase;
+      color: rgba(255,255,255,0.55); text-decoration: none;
+      font-size: 11px; font-weight: 400; letter-spacing: 1.5px; text-transform: uppercase;
       transition: color 0.2s;
     }
     .nav-links a:hover { color: var(--gold-light); }
@@ -70,985 +59,728 @@
     .hero {
       min-height: 100vh;
       background: var(--green-deep);
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      position: relative;
-      overflow: hidden;
-      padding: 120px 72px 80px;
+      display: flex; flex-direction: column; justify-content: flex-end;
+      position: relative; overflow: hidden;
+      padding: 0 72px 80px;
     }
-    .hero-pattern {
-      position: absolute;
-      inset: 0;
+    .hero-grid-overlay {
+      position: absolute; inset: 0; pointer-events: none;
       background-image:
-        repeating-linear-gradient(0deg, transparent, transparent 80px, rgba(201,168,76,0.04) 80px, rgba(201,168,76,0.04) 81px),
-        repeating-linear-gradient(90deg, transparent, transparent 80px, rgba(201,168,76,0.04) 80px, rgba(201,168,76,0.04) 81px);
+        linear-gradient(rgba(201,168,76,0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(201,168,76,0.05) 1px, transparent 1px);
+      background-size: 72px 72px;
     }
-    .hero-glow {
-      position: absolute;
-      width: 600px; height: 600px;
-      background: radial-gradient(circle, rgba(45,107,71,0.4) 0%, transparent 70%);
-      top: -100px; right: -100px;
-      pointer-events: none;
+    .hero-gradient {
+      position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(ellipse at 70% 40%, rgba(39,99,68,0.35) 0%, transparent 65%),
+                  linear-gradient(to bottom, transparent 40%, rgba(12,38,24,0.85) 100%);
     }
-    .hero-content { position: relative; max-width: 720px; }
+    .hero-content { position: relative; max-width: 760px; }
     .hero-eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 11px;
-      font-weight: 500;
-      letter-spacing: 2.5px;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 28px;
+      display: flex; align-items: center; gap: 12px;
+      font-size: 11px; font-weight: 500; letter-spacing: 3px; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 24px;
     }
-    .hero-eyebrow::before {
-      content: '';
-      display: block;
-      width: 32px;
-      height: 1px;
-      background: var(--gold);
-    }
-    .hero h1 {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(56px, 8vw, 96px);
-      font-weight: 500;
-      color: var(--white);
-      line-height: 0.95;
-      margin-bottom: 32px;
-      letter-spacing: -1px;
-    }
-    .hero h1 em {
-      font-style: italic;
-      color: var(--gold-light);
-    }
-    .hero-desc {
-      font-size: 16px;
-      font-weight: 300;
-      color: rgba(255,255,255,0.6);
-      line-height: 1.8;
-      max-width: 480px;
-      margin-bottom: 48px;
-    }
-    .hero-stats {
-      display: flex;
-      gap: 48px;
-      flex-wrap: wrap;
-    }
-    .hero-stat-num {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 40px;
-      font-weight: 500;
-      color: var(--white);
-      line-height: 1;
-    }
-    .hero-stat-num .stars-inline { font-size: 28px; color: var(--gold); }
-    .hero-stat-label {
-      font-size: 11px;
-      font-weight: 400;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      color: rgba(255,255,255,0.4);
-      margin-top: 4px;
-    }
-    .hero-scroll {
-      position: absolute;
-      bottom: 40px;
-      left: 72px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      color: rgba(255,255,255,0.35);
-      font-size: 11px;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-    }
-    .scroll-line {
-      width: 40px;
-      height: 1px;
-      background: rgba(255,255,255,0.2);
-      position: relative;
-      overflow: hidden;
-    }
-    .scroll-line::after {
-      content: '';
-      position: absolute;
-      top: 0; left: -100%;
-      width: 100%; height: 100%;
-      background: var(--gold);
-      animation: scrollLine 2s ease-in-out infinite;
-    }
-    @keyframes scrollLine {
-      0% { left: -100%; }
-      100% { left: 100%; }
-    }
-    .open-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      background: rgba(74,148,104,0.2);
-      border: 1px solid rgba(74,148,104,0.5);
-      color: #7ecfa0;
-      font-size: 12px;
-      font-weight: 500;
-      padding: 6px 16px;
-      border-radius: 20px;
-      margin-bottom: 32px;
+    .hero-eyebrow::before { content: ''; width: 36px; height: 1px; background: var(--gold); display: block; }
+    .open-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      border: 1px solid rgba(61,134,94,0.6); background: rgba(61,134,94,0.12);
+      color: #7ed4a6; font-size: 12px; font-weight: 400; padding: 5px 14px;
+      border-radius: 20px; margin-bottom: 26px;
     }
     .open-dot {
-      width: 6px; height: 6px;
-      background: #7ecfa0;
-      border-radius: 50%;
-      animation: pulse 2s infinite;
+      width: 6px; height: 6px; border-radius: 50%; background: #7ed4a6;
+      animation: blink 2s ease-in-out infinite;
     }
-    @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.5; transform: scale(0.8); }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(60px, 9vw, 108px);
+      font-weight: 500; line-height: 0.92; color: #fff;
+      margin-bottom: 36px; letter-spacing: -2px;
     }
+    .hero h1 em { font-style: italic; color: var(--gold-light); }
+    .hero-meta {
+      display: flex; gap: 48px; flex-wrap: wrap;
+      padding-top: 32px; border-top: 1px solid rgba(255,255,255,0.08);
+    }
+    .hero-meta-val {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 34px; font-weight: 500; color: #fff; line-height: 1;
+    }
+    .hero-meta-val .gold { color: var(--gold); }
+    .hero-meta-key {
+      font-size: 10px; font-weight: 400; letter-spacing: 1.8px; text-transform: uppercase;
+      color: rgba(255,255,255,0.35); margin-top: 5px;
+    }
+    .hero-scroll {
+      position: absolute; bottom: 80px; right: 72px;
+      display: flex; align-items: center; gap: 10px;
+      color: rgba(255,255,255,0.25); font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+      writing-mode: vertical-rl;
+    }
+    .scroll-bar {
+      width: 1px; height: 48px; background: rgba(255,255,255,0.1);
+      position: relative; overflow: hidden;
+    }
+    .scroll-bar::after {
+      content: ''; position: absolute; top: -100%; left: 0;
+      width: 1px; height: 100%; background: var(--gold);
+      animation: scrollDown 2s ease-in-out infinite;
+    }
+    @keyframes scrollDown { 0%{top:-100%} 100%{top:100%} }
 
     /* SECTION SHARED */
-    section { padding: 100px 72px; }
-    .section-label {
-      font-size: 11px;
-      font-weight: 500;
-      letter-spacing: 2.5px;
-      text-transform: uppercase;
-      color: var(--green-soft);
-      margin-bottom: 16px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
+    section { padding: 96px 72px; }
+    .eyebrow {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 10px; font-weight: 500; letter-spacing: 2.5px; text-transform: uppercase;
+      color: var(--green-soft); margin-bottom: 14px;
     }
-    .section-label::before {
-      content: '';
-      display: block;
-      width: 24px;
-      height: 1px;
-      background: var(--green-soft);
-    }
-    .section-title {
+    .eyebrow::before { content: ''; width: 20px; height: 1px; background: var(--green-soft); display: block; }
+    .eyebrow-gold { color: var(--gold); }
+    .eyebrow-gold::before { background: var(--gold); }
+    h2.section-title {
       font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(36px, 4vw, 52px);
-      font-weight: 500;
-      color: var(--text-dark);
-      line-height: 1.1;
-      margin-bottom: 16px;
+      font-size: clamp(34px, 4.5vw, 54px); font-weight: 500; line-height: 1.05;
+      color: var(--text-dark); margin-bottom: 14px;
     }
+    h2.section-title.light { color: #fff; }
     .section-sub {
-      font-size: 15px;
-      font-weight: 300;
-      color: var(--text-muted);
-      line-height: 1.7;
-      max-width: 520px;
-      margin-bottom: 56px;
+      font-size: 15px; font-weight: 300; color: var(--text-muted); line-height: 1.8;
+      max-width: 520px; margin-bottom: 52px;
     }
+    .section-sub.light { color: rgba(255,255,255,0.45); }
 
     /* ABOUT */
     .about { background: var(--white); }
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 80px;
-      align-items: center;
+    .about-layout { display: grid; grid-template-columns: 1fr 1.1fr; gap: 80px; align-items: center; }
+    .about-visual { display: flex; flex-direction: column; gap: 1px; }
+    .about-hero-block {
+      background: var(--green-deep); padding: 52px 44px; position: relative; overflow: hidden;
     }
-    .about-visual {
-      position: relative;
+    .about-hero-block::after {
+      content: ''; position: absolute;
+      width: 220px; height: 220px; border-radius: 50%;
+      border: 1px solid rgba(201,168,76,0.15);
+      top: -70px; right: -70px;
     }
-    .about-block {
-      background: var(--green-deep);
-      border-radius: 4px;
-      padding: 56px 48px;
-      position: relative;
-      overflow: hidden;
-    }
-    .about-block::before {
-      content: '';
-      position: absolute;
-      top: 0; right: 0;
-      width: 200px; height: 200px;
-      border: 1px solid rgba(201,168,76,0.2);
-      border-radius: 50%;
-      transform: translate(60px, -60px);
-    }
-    .about-block-eyebrow {
-      font-size: 10px;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 20px;
-    }
+    .about-block-sub { font-size: 10px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; }
     .about-block-num {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 72px;
-      font-weight: 400;
-      color: var(--white);
-      line-height: 1;
-      margin-bottom: 8px;
+      font-size: 76px; font-weight: 400; color: #fff; line-height: 1; margin-bottom: 6px;
     }
-    .about-block-label {
-      font-size: 13px;
-      font-weight: 300;
-      color: rgba(255,255,255,0.5);
-      letter-spacing: 0.5px;
-    }
-    .about-mini-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1px;
-      background: var(--border);
-      margin-top: 1px;
-    }
-    .about-mini-cell {
-      background: var(--white);
-      padding: 24px;
-    }
-    .about-mini-num {
+    .about-block-label { font-size: 13px; font-weight: 300; color: rgba(255,255,255,0.45); }
+    .about-stat-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border); }
+    .about-stat { background: var(--white); padding: 28px 24px; }
+    .about-stat-num {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 32px;
-      font-weight: 500;
-      color: var(--green-deep);
+      font-size: 30px; font-weight: 500; color: var(--green-deep);
     }
-    .about-mini-label {
-      font-size: 12px;
-      font-weight: 300;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
+    .about-stat-label { font-size: 12px; font-weight: 300; color: var(--text-muted); margin-top: 3px; }
     .about-text p {
-      font-size: 16px;
-      font-weight: 300;
-      color: var(--text-mid);
-      line-height: 1.85;
-      margin-bottom: 20px;
+      font-size: 15px; font-weight: 300; color: var(--text-mid); line-height: 1.9; margin-bottom: 18px;
     }
-    .about-text p:last-child { margin-bottom: 0; }
-    .about-address {
-      margin-top: 36px;
-      padding-top: 28px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
+    .about-details {
+      margin-top: 32px; padding-top: 28px; border-top: 1px solid var(--border);
+      display: flex; flex-direction: column; gap: 13px;
     }
-    .about-address-row {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      font-size: 14px;
-      color: var(--text-mid);
-      font-weight: 300;
+    .about-detail {
+      display: flex; gap: 14px; font-size: 14px; font-weight: 300; color: var(--text-mid);
     }
-    .about-address-row strong {
-      font-weight: 500;
-      color: var(--text-dark);
-      min-width: 64px;
-    }
+    .about-detail strong { font-weight: 500; color: var(--text-dark); min-width: 100px; }
 
-    /* STORES */
-    .stores { background: var(--cream); }
-    .stores-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 1px;
-      background: var(--border);
-      border: 1px solid var(--border);
-      border-radius: 4px;
-      overflow: hidden;
+    /* ANCHOR STORES */
+    .anchors { background: var(--cream); }
+    .anchors-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1px; background: var(--border);
+      border: 1px solid var(--border); border-radius: 3px; overflow: hidden;
     }
-    .store-card {
-      background: var(--white);
-      padding: 36px 32px;
-      transition: background 0.25s;
-      cursor: default;
-      position: relative;
+    .anchor-card {
+      background: var(--white); padding: 36px 30px;
+      transition: background 0.2s; cursor: default;
     }
-    .store-card:hover { background: #fcfaf6; }
-    .store-card-top {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      margin-bottom: 16px;
-    }
-    .store-icon {
-      width: 40px; height: 40px;
-      border-radius: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 20px;
-    }
-    .store-badge {
-      font-size: 11px;
-      font-weight: 500;
-      padding: 3px 10px;
-      border-radius: 20px;
-    }
-    .badge-open { background: #edf7f1; color: #22a96d; }
-    .badge-open-late { background: #edf7f1; color: #22a96d; }
-    .store-name {
+    .anchor-card:hover { background: #faf8f3; }
+    .anchor-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 18px; }
+    .anchor-icon { font-size: 26px; }
+    .anchor-status { font-size: 11px; font-weight: 500; padding: 3px 10px; border-radius: 20px; }
+    .s-open { background: #edf7f1; color: #1e9660; }
+    .s-late { background: #edf7f1; color: #1e9660; }
+    .s-midnight { background: #edf7f1; color: #1e9660; }
+    .anchor-name {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 22px;
-      font-weight: 500;
-      color: var(--text-dark);
-      margin-bottom: 4px;
+      font-size: 22px; font-weight: 500; color: var(--text-dark); margin-bottom: 3px;
     }
-    .store-type {
-      font-size: 12px;
-      color: var(--text-muted);
-      font-weight: 400;
-      letter-spacing: 0.3px;
-      margin-bottom: 20px;
+    .anchor-type { font-size: 12px; color: var(--text-muted); margin-bottom: 4px; }
+    .anchor-addr { font-size: 12px; color: var(--text-muted); font-style: italic; margin-bottom: 20px; }
+    .anchor-footer {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-top: 18px; border-top: 1px solid var(--border);
     }
-    .store-meta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-top: 20px;
-      border-top: 1px solid var(--border);
-    }
-    .store-rating {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .store-stars { color: #c9a84c; font-size: 12px; letter-spacing: 1px; }
-    .store-rating-num {
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--text-dark);
-    }
-    .store-rating-count { font-size: 12px; color: var(--text-muted); }
-    .store-price {
-      font-size: 12px;
-      color: var(--text-muted);
-      font-weight: 400;
-    }
-    .store-hours { font-size: 12px; color: var(--text-muted); }
+    .anchor-rating { display: flex; align-items: center; gap: 5px; }
+    .anchor-stars { color: var(--gold); font-size: 12px; }
+    .anchor-rnum { font-size: 13px; font-weight: 500; }
+    .anchor-rcnt { font-size: 12px; color: var(--text-muted); }
+    .anchor-price { font-size: 13px; color: var(--text-muted); }
 
-    /* DIRECTORY CATEGORIES */
-    .directory { background: var(--green-deep); padding: 100px 72px; }
-    .directory .section-label { color: var(--gold); }
-    .directory .section-label::before { background: var(--gold); }
-    .directory .section-title { color: var(--white); }
-    .directory .section-sub { color: rgba(255,255,255,0.45); }
-    .dir-cats {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 1px;
-      background: rgba(255,255,255,0.08);
-      border: 1px solid rgba(255,255,255,0.08);
-      border-radius: 4px;
-      overflow: hidden;
+    /* FULL DIRECTORY */
+    .directory { background: var(--green-deep); }
+    .dir-cats-bar {
+      display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 36px;
     }
-    .dir-cat {
-      background: rgba(255,255,255,0.03);
-      padding: 36px 32px;
-      transition: background 0.2s;
-      cursor: default;
+    .dir-cat-btn {
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+      color: rgba(255,255,255,0.65); font-family: 'Jost', sans-serif;
+      font-size: 12px; font-weight: 400; letter-spacing: 0.5px;
+      padding: 8px 20px; border-radius: 20px; cursor: pointer; transition: all 0.2s;
     }
-    .dir-cat:hover { background: rgba(255,255,255,0.07); }
-    .dir-cat-num {
+    .dir-cat-btn:hover, .dir-cat-btn.active {
+      background: rgba(201,168,76,0.15); border-color: rgba(201,168,76,0.4);
+      color: var(--gold-light);
+    }
+    .dir-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1px; background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.06); border-radius: 3px; overflow: hidden;
+    }
+    .dir-card {
+      background: rgba(255,255,255,0.02); padding: 26px 24px;
+      transition: background 0.2s; cursor: default;
+    }
+    .dir-card:hover { background: rgba(255,255,255,0.06); }
+    .dir-card-name { font-size: 14px; font-weight: 500; color: rgba(255,255,255,0.85); margin-bottom: 3px; }
+    .dir-card-type { font-size: 12px; color: rgba(255,255,255,0.35); margin-bottom: 10px; }
+    .dir-card-meta { display: flex; justify-content: space-between; align-items: center; }
+    .dir-card-rating { display: flex; align-items: center; gap: 5px; font-size: 12px; color: rgba(255,255,255,0.45); }
+    .dir-card-stars { color: var(--gold); font-size: 11px; }
+    .dir-status-open  { font-size: 11px; color: #6dd4a0; }
+    .dir-status-close { font-size: 11px; color: rgba(255,255,255,0.3); }
+    .dir-cat-summary {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 1px; background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.06); border-radius: 3px; overflow: hidden;
+      margin-bottom: 40px;
+    }
+    .dir-sum-cell { background: rgba(255,255,255,0.02); padding: 32px 28px; }
+    .dir-sum-num {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 48px;
-      font-weight: 400;
-      color: var(--gold);
-      line-height: 1;
-      margin-bottom: 8px;
+      font-size: 52px; font-weight: 400; color: var(--gold); line-height: 1; margin-bottom: 6px;
     }
-    .dir-cat-name {
-      font-size: 14px;
-      font-weight: 400;
-      color: rgba(255,255,255,0.8);
-      margin-bottom: 4px;
-    }
-    .dir-cat-desc {
-      font-size: 12px;
-      font-weight: 300;
-      color: rgba(255,255,255,0.35);
-    }
+    .dir-sum-label { font-size: 13px; font-weight: 400; color: rgba(255,255,255,0.7); margin-bottom: 3px; }
+    .dir-sum-desc { font-size: 11px; font-weight: 300; color: rgba(255,255,255,0.3); }
 
     /* REVIEWS */
     .reviews { background: var(--white); }
-    .reviews-rating-banner {
-      display: flex;
-      align-items: center;
-      gap: 48px;
-      padding: 40px 48px;
-      background: var(--cream);
-      border-radius: 4px;
-      margin-bottom: 48px;
-      border: 1px solid var(--border);
+    .reviews-banner {
+      display: flex; align-items: center; gap: 40px;
+      background: var(--cream); border: 1px solid var(--border);
+      border-radius: 3px; padding: 40px 44px; margin-bottom: 44px;
+      flex-wrap: wrap;
     }
-    .rating-big {
+    .rev-big {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 80px;
-      font-weight: 400;
-      color: var(--green-deep);
-      line-height: 1;
+      font-size: 88px; font-weight: 400; color: var(--green-deep); line-height: 1;
     }
-    .rating-stars-row { color: var(--gold); font-size: 22px; letter-spacing: 3px; margin-bottom: 6px; }
-    .rating-count { font-size: 14px; color: var(--text-muted); font-weight: 300; }
-    .rating-divider { width: 1px; height: 80px; background: var(--border); }
-    .rating-desc {
-      font-size: 15px;
-      font-weight: 300;
-      color: var(--text-mid);
-      line-height: 1.75;
-      max-width: 400px;
-    }
+    .rev-stars { color: var(--gold); font-size: 24px; letter-spacing: 3px; margin-bottom: 6px; }
+    .rev-count { font-size: 14px; font-weight: 300; color: var(--text-muted); }
+    .rev-divider { width: 1px; height: 80px; background: var(--border); flex-shrink: 0; }
+    .rev-desc { font-size: 15px; font-weight: 300; color: var(--text-mid); line-height: 1.8; max-width: 420px; }
     .reviews-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 24px;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 20px;
     }
     .review-card {
-      border: 1px solid var(--border);
-      border-radius: 4px;
-      padding: 32px;
-      background: var(--white);
-      transition: border-color 0.2s, transform 0.2s;
+      border: 1px solid var(--border); border-radius: 3px; padding: 30px;
+      transition: border-color 0.2s, transform 0.25s;
     }
-    .review-card:hover {
-      border-color: #c0b898;
-      transform: translateY(-2px);
-    }
-    .review-quote {
+    .review-card:hover { border-color: #c0b898; transform: translateY(-3px); }
+    .rv-quote {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 52px;
-      color: var(--gold-light);
-      line-height: 0.6;
-      margin-bottom: 16px;
-      display: block;
+      font-size: 60px; color: var(--gold-light); line-height: 0.5; margin-bottom: 14px; display: block;
     }
-    .review-text {
-      font-size: 14px;
-      font-weight: 300;
-      color: var(--text-mid);
-      line-height: 1.85;
-      margin-bottom: 24px;
+    .rv-text { font-size: 14px; font-weight: 300; color: var(--text-mid); line-height: 1.85; margin-bottom: 22px; }
+    .rv-footer {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-top: 18px; border-top: 1px solid var(--border);
     }
-    .review-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-top: 20px;
-      border-top: 1px solid var(--border);
+    .rv-avatar {
+      width: 34px; height: 34px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 11px; font-weight: 500; flex-shrink: 0;
     }
-    .reviewer-info { display: flex; align-items: center; gap: 12px; }
-    .reviewer-avatar {
-      width: 36px; height: 36px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 12px;
-      font-weight: 500;
-      flex-shrink: 0;
-    }
-    .reviewer-name { font-size: 13px; font-weight: 500; color: var(--text-dark); }
-    .reviewer-sub { font-size: 11px; color: var(--text-muted); font-weight: 300; }
-    .review-stars-small { color: var(--gold); font-size: 12px; letter-spacing: 1px; }
+    .rv-info { display: flex; align-items: center; gap: 10px; }
+    .rv-name { font-size: 13px; font-weight: 500; color: var(--text-dark); }
+    .rv-sub { font-size: 11px; color: var(--text-muted); font-weight: 300; }
+    .rv-stars { color: var(--gold); font-size: 12px; letter-spacing: 1px; }
 
-    /* VISIT INFO */
-    .visit { background: var(--cream); }
-    .visit-grid {
-      display: grid;
-      grid-template-columns: 2fr 1fr;
-      gap: 48px;
-      align-items: start;
+    /* VISIT */
+    .visit { background: var(--cream-dark); }
+    .visit-layout { display: grid; grid-template-columns: 1.4fr 1fr; gap: 44px; align-items: start; }
+    .visit-facts {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 1px; background: var(--border);
+      border: 1px solid var(--border); border-radius: 3px; overflow: hidden;
     }
-    .visit-cards {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1px;
-      background: var(--border);
-      border: 1px solid var(--border);
-      border-radius: 4px;
-      overflow: hidden;
+    .vf-cell { background: var(--white); padding: 28px 24px; }
+    .vf-label {
+      font-size: 10px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase;
+      color: var(--text-muted); margin-bottom: 8px;
     }
-    .visit-card {
-      background: var(--white);
-      padding: 32px 28px;
-    }
-    .visit-card-label {
-      font-size: 10px;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      margin-bottom: 10px;
-      font-weight: 500;
-    }
-    .visit-card-value {
+    .vf-val {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 22px;
-      font-weight: 500;
-      color: var(--text-dark);
-      line-height: 1.3;
+      font-size: 20px; font-weight: 500; color: var(--text-dark); line-height: 1.3;
     }
-    .visit-card-sub { font-size: 13px; color: var(--text-muted); font-weight: 300; margin-top: 4px; }
+    .vf-sub { font-size: 12px; font-weight: 300; color: var(--text-muted); margin-top: 3px; }
     .visit-cta {
-      background: var(--green-deep);
-      border-radius: 4px;
-      padding: 48px 40px;
-      position: relative;
-      overflow: hidden;
+      background: var(--green-deep); border-radius: 3px; padding: 48px 40px;
+      position: relative; overflow: hidden;
     }
     .visit-cta::before {
-      content: '';
-      position: absolute;
-      bottom: -40px; right: -40px;
-      width: 160px; height: 160px;
-      border: 1px solid rgba(201,168,76,0.15);
-      border-radius: 50%;
+      content: ''; position: absolute;
+      width: 180px; height: 180px; border-radius: 50%;
+      border: 1px solid rgba(201,168,76,0.12);
+      bottom: -50px; right: -50px;
     }
-    .visit-cta-label {
-      font-size: 10px;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 16px;
-    }
+    .visit-cta-sub { font-size: 10px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--gold); margin-bottom: 14px; }
     .visit-cta h3 {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 30px;
-      font-weight: 500;
-      color: var(--white);
-      line-height: 1.2;
-      margin-bottom: 20px;
+      font-size: 32px; font-weight: 500; color: #fff; line-height: 1.2; margin-bottom: 18px;
     }
-    .visit-cta p {
-      font-size: 14px;
-      font-weight: 300;
-      color: rgba(255,255,255,0.5);
-      line-height: 1.7;
-      margin-bottom: 32px;
+    .visit-cta p { font-size: 14px; font-weight: 300; color: rgba(255,255,255,0.45); line-height: 1.75; margin-bottom: 28px; }
+    .cta-btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: var(--gold); color: var(--green-deep);
+      font-family: 'Jost', sans-serif;
+      font-size: 11px; font-weight: 500; letter-spacing: 1.5px; text-transform: uppercase;
+      padding: 13px 26px; border-radius: 2px; text-decoration: none; transition: background 0.2s;
     }
-    .visit-cta a {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      background: var(--gold);
-      color: var(--green-deep);
-      font-size: 12px;
-      font-weight: 500;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      padding: 14px 28px;
-      border-radius: 2px;
-      text-decoration: none;
-      transition: background 0.2s;
-    }
-    .visit-cta a:hover { background: var(--gold-light); }
+    .cta-btn:hover { background: var(--gold-light); }
 
     /* FOOTER */
     footer {
-      background: #0a1e13;
-      padding: 48px 72px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-top: 1px solid rgba(201,168,76,0.12);
+      background: #071710;
+      border-top: 1px solid rgba(201,168,76,0.1);
+      padding: 40px 72px;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 20px;
     }
     .footer-logo {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 20px;
-      font-weight: 600;
-      color: var(--white);
+      font-size: 18px; font-weight: 600; color: #fff;
     }
     .footer-logo span { color: var(--gold); }
-    .footer-info {
-      font-size: 12px;
-      color: rgba(255,255,255,0.35);
-      font-weight: 300;
-      text-align: center;
-      line-height: 1.7;
-    }
-    .footer-hours {
-      font-size: 12px;
-      color: rgba(255,255,255,0.35);
-      font-weight: 300;
-      text-align: right;
-    }
+    .footer-mid { font-size: 12px; font-weight: 300; color: rgba(255,255,255,0.3); text-align: center; line-height: 1.7; }
+    .footer-right { font-size: 12px; font-weight: 300; color: rgba(255,255,255,0.3); text-align: right; line-height: 1.7; }
 
-    /* FADE IN ANIMATION */
-    .fade-in {
-      opacity: 0;
-      transform: translateY(24px);
-      transition: opacity 0.7s ease, transform 0.7s ease;
-    }
-    .fade-in.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    /* FADE IN */
+    .fade { opacity: 0; transform: translateY(20px); transition: opacity 0.65s ease, transform 0.65s ease; }
+    .fade.in { opacity: 1; transform: none; }
 
     /* RESPONSIVE */
-    @media (max-width: 900px) {
-      nav { padding: 0 24px; }
+    @media (max-width: 860px) {
+      nav { padding: 0 20px; }
       .nav-links { display: none; }
-      section, .hero, .directory, .visit { padding: 72px 24px; }
-      .hero h1 { font-size: 52px; }
-      .about-grid, .visit-grid { grid-template-columns: 1fr; gap: 40px; }
-      footer { flex-direction: column; gap: 20px; text-align: center; }
-      .footer-hours { text-align: center; }
-      .reviews-rating-banner { flex-direction: column; gap: 24px; }
-      .rating-divider { width: 80px; height: 1px; }
-      .hero-scroll { left: 24px; bottom: 32px; }
+      section, .hero, .directory, .visit { padding: 64px 20px; }
+      .hero { padding: 64px 20px 60px; }
+      .hero h1 { font-size: 52px; letter-spacing: -1px; }
+      .about-layout, .visit-layout { grid-template-columns: 1fr; gap: 36px; }
+      .dir-cat-summary { grid-template-columns: 1fr 1fr; }
+      footer { flex-direction: column; text-align: center; }
+      .footer-right { text-align: center; }
+      .hero-scroll { display: none; }
+      .reviews-banner { padding: 28px 24px; }
+      .rev-divider { display: none; }
     }
   </style>
 </head>
 <body>
 
-  <!-- NAV -->
-  <nav>
-    <div class="nav-logo">Collier <span>Commons</span></div>
-    <ul class="nav-links">
-      <li><a href="#about">About</a></li>
-      <li><a href="#stores">Stores</a></li>
-      <li><a href="#directory">Directory</a></li>
-      <li><a href="#reviews">Reviews</a></li>
-      <li><a href="#visit">Visit</a></li>
-    </ul>
-  </nav>
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Collier <span>Commons</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#stores">Stores</a></li>
+    <li><a href="#directory">Directory</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#visit">Visit</a></li>
+  </ul>
+</nav>
 
-  <!-- HERO -->
-  <section class="hero" id="home">
-    <div class="hero-pattern"></div>
-    <div class="hero-glow"></div>
-    <div class="hero-content">
-      <div class="hero-eyebrow">Lutz, Florida · Shopping Center</div>
-      <div class="open-badge">
-        <span class="open-dot"></span>
-        Open Now · Closes 10 PM
+<!-- HERO -->
+<div class="hero" id="home">
+  <div class="hero-grid-overlay"></div>
+  <div class="hero-gradient"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Land O' Lakes · Pasco County · Florida</div>
+    <div class="open-pill"><span class="open-dot"></span> Open Now · Most Stores Close 10 PM</div>
+    <h1>Collier<br><em>Commons</em></h1>
+    <div class="hero-meta">
+      <div class="hero-meta-item">
+        <div class="hero-meta-val">4.6 <span class="gold">&#9733;</span></div>
+        <div class="hero-meta-key">Overall Rating</div>
       </div>
-      <h1>Collier<br><em>Commons</em></h1>
-      <p class="hero-desc">
-        A premier shopping destination in Lutz, Florida — where everyday essentials, dining, and community converge in one thoughtfully curated center.
-      </p>
-      <div class="hero-stats">
-        <div>
-          <div class="hero-stat-num">4.6 <span class="stars-inline">★</span></div>
-          <div class="hero-stat-label">Overall Rating</div>
+      <div class="hero-meta-item">
+        <div class="hero-meta-val">178K</div>
+        <div class="hero-meta-key">Square Feet</div>
+      </div>
+      <div class="hero-meta-item">
+        <div class="hero-meta-val">30+</div>
+        <div class="hero-meta-key">Tenants</div>
+      </div>
+      <div class="hero-meta-item">
+        <div class="hero-meta-val">78,700</div>
+        <div class="hero-meta-key">Vehicles / Day</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll"><div class="scroll-bar"></div>Scroll</div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-layout">
+    <div class="about-visual fade">
+      <div class="about-hero-block">
+        <div class="about-block-sub">Serving the Community</div>
+        <div class="about-block-num">178K</div>
+        <div class="about-block-label">Square feet of retail &amp; dining space</div>
+      </div>
+      <div class="about-stat-row">
+        <div class="about-stat">
+          <div class="about-stat-num">30+</div>
+          <div class="about-stat-label">Tenants &amp; Services</div>
         </div>
-        <div>
-          <div class="hero-stat-num">1,198</div>
-          <div class="hero-stat-label">Guest Reviews</div>
+        <div class="about-stat">
+          <div class="about-stat-num">4.6&#9733;</div>
+          <div class="about-stat-label">Google Rating</div>
         </div>
-        <div>
-          <div class="hero-stat-num">36+</div>
-          <div class="hero-stat-label">Tenants</div>
+        <div class="about-stat">
+          <div class="about-stat-num">78.7K</div>
+          <div class="about-stat-label">Vehicles Per Day</div>
+        </div>
+        <div class="about-stat">
+          <div class="about-stat-num">SR-54</div>
+          <div class="about-stat-label">High-Traffic Corridor</div>
         </div>
       </div>
     </div>
-    <div class="hero-scroll">
-      <div class="scroll-line"></div>
-      Explore
-    </div>
-  </section>
-
-  <!-- ABOUT -->
-  <section class="about" id="about">
-    <div class="about-grid">
-      <div class="about-visual fade-in">
-        <div class="about-block">
-          <div class="about-block-eyebrow">Our Community Hub</div>
-          <div class="about-block-num">4.6</div>
-          <div class="about-block-label">Average rating across 1,198 reviews</div>
-        </div>
-        <div class="about-mini-grid">
-          <div class="about-mini-cell">
-            <div class="about-mini-num">36+</div>
-            <div class="about-mini-label">Shops & Restaurants</div>
-          </div>
-          <div class="about-mini-cell">
-            <div class="about-mini-num">4</div>
-            <div class="about-mini-label">Anchor Tenants</div>
-          </div>
-          <div class="about-mini-cell">
-            <div class="about-mini-num">7</div>
-            <div class="about-mini-label">Days a Week</div>
-          </div>
-          <div class="about-mini-cell">
-            <div class="about-mini-num">Lutz</div>
-            <div class="about-mini-label">Florida's Heart</div>
-          </div>
-        </div>
-      </div>
-      <div class="about-text fade-in">
-        <div class="section-label">About Us</div>
-        <h2 class="section-title">Your Neighborhood Destination</h2>
-        <p>
-          Collier Commons is a vibrant, community-centered shopping center located on Collier Parkway in Lutz, Florida. Serving the greater Tampa Bay area, we bring together the best in grocery, dining, health, and specialty retail under one accessible roof.
-        </p>
-        <p>
-          From a full-service Publix to beloved dining options like Chili's, Village Inn, and Sonic Drive-In, Collier Commons is designed for the everyday needs and weekend indulgences of our neighbors and visitors alike.
-        </p>
-        <div class="about-address">
-          <div class="about-address-row">
-            <strong>Address</strong>
-            Collier Pkwy, Lutz, FL 33549
-          </div>
-          <div class="about-address-row">
-            <strong>Hours</strong>
-            Open daily · Most stores close at 10–11 PM
-          </div>
-          <div class="about-address-row">
-            <strong>Parking</strong>
-            Ample free parking available on all sides
-          </div>
-        </div>
+    <div class="about-text fade">
+      <div class="eyebrow">About the Center</div>
+      <h2 class="section-title">A Premier Community Destination</h2>
+      <p>Collier Commons is a 178,142-square-foot shopping center anchored by Publix Super Market and Belk Outlet, ideally situated at the signalized intersection of SR-54 and Collier Parkway in Land O' Lakes, Florida — the heart of the fast-growing North Tampa Bay area.</p>
+      <p>Managed by Crossman &amp; Company, the center draws over 78,700 vehicles per day and offers a carefully curated mix of grocery, dining, health, financial, and specialty retail tenants — a convenient one-stop destination for residents throughout Lutz, Land O' Lakes, and Wesley Chapel.</p>
+      <div class="about-details">
+        <div class="about-detail"><strong>Address</strong> 2121 Collier Pkwy, Land O' Lakes, FL 34639</div>
+        <div class="about-detail"><strong>Location</strong> SR-54 &amp; Collier Pkwy signalized intersection</div>
+        <div class="about-detail"><strong>Size</strong> 178,142 SF total GLA</div>
+        <div class="about-detail"><strong>Anchors</strong> Publix Super Market &amp; Belk Outlet</div>
+        <div class="about-detail"><strong>Parking</strong> Ample free surface parking throughout</div>
+        <div class="about-detail"><strong>Hours</strong> Open daily · Most stores close 10–11 PM</div>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- STORES -->
-  <section class="stores" id="stores">
-    <div class="section-label fade-in">Featured Tenants</div>
-    <h2 class="section-title fade-in">Our Anchor Stores</h2>
-    <p class="section-sub fade-in">From daily groceries to sit-down dining, our anchor tenants offer something for every visit.</p>
-    <div class="stores-grid fade-in">
-      <div class="store-card">
-        <div class="store-card-top">
-          <div class="store-icon">🛒</div>
-          <span class="store-badge badge-open">Open · Closes 10 PM</span>
+<!-- ANCHOR STORES -->
+<section class="anchors" id="stores">
+  <div class="eyebrow fade">Featured Tenants</div>
+  <h2 class="section-title fade">Anchor Stores</h2>
+  <p class="section-sub fade">Our flagship tenants draw the community in and keep them coming back.</p>
+  <div class="anchors-grid fade">
+
+    <div class="anchor-card">
+      <div class="anchor-top"><div class="anchor-icon">&#128722;</div><span class="anchor-status s-open">Open · Closes 10 PM</span></div>
+      <div class="anchor-name">Publix Super Market</div>
+      <div class="anchor-type">Full-Service Supermarket · Deli, Bakery, Pharmacy, Florist &amp; More</div>
+      <div class="anchor-addr">2121 Collier Pkwy · 60,667 SF</div>
+      <div class="anchor-footer">
+        <div class="anchor-rating">
+          <span class="anchor-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+          <span class="anchor-rnum">4.6</span>
+          <span class="anchor-rcnt">(2,484)</span>
         </div>
-        <div class="store-name">Publix Super Market</div>
-        <div class="store-type">Full-Service Supermarket · Floor 1</div>
-        <div class="store-meta">
-          <div class="store-rating">
-            <span class="store-stars">★★★★★</span>
-            <span class="store-rating-num">4.6</span>
-            <span class="store-rating-count">(2,484)</span>
-          </div>
-          <span class="store-price">$$</span>
-        </div>
-      </div>
-      <div class="store-card">
-        <div class="store-card-top">
-          <div class="store-icon">🍳</div>
-          <span class="store-badge badge-open">Open · Closes 10 PM</span>
-        </div>
-        <div class="store-name">Village Inn</div>
-        <div class="store-type">Breakfast Restaurant · Floor 1</div>
-        <div class="store-meta">
-          <div class="store-rating">
-            <span class="store-stars">★★★★☆</span>
-            <span class="store-rating-num">4.2</span>
-            <span class="store-rating-count">(2,229)</span>
-          </div>
-          <span class="store-price">$</span>
-        </div>
-      </div>
-      <div class="store-card">
-        <div class="store-card-top">
-          <div class="store-icon">🍽️</div>
-          <span class="store-badge badge-open-late">Open · Closes 11 PM</span>
-        </div>
-        <div class="store-name">Chili's Grill & Bar</div>
-        <div class="store-type">Full-Service Restaurant · Floor 1</div>
-        <div class="store-meta">
-          <div class="store-rating">
-            <span class="store-stars">★★★★☆</span>
-            <span class="store-rating-num">4.1</span>
-            <span class="store-rating-count">(1,887)</span>
-          </div>
-          <span class="store-price">$$</span>
-        </div>
-      </div>
-      <div class="store-card">
-        <div class="store-card-top">
-          <div class="store-icon">🍔</div>
-          <span class="store-badge badge-open-late">Open · Closes 11 PM</span>
-        </div>
-        <div class="store-name">Sonic Drive-In</div>
-        <div class="store-type">Fast Food Restaurant · Floor 1</div>
-        <div class="store-meta">
-          <div class="store-rating">
-            <span class="store-stars">★★★½☆</span>
-            <span class="store-rating-num">3.5</span>
-            <span class="store-rating-count">(1,021)</span>
-          </div>
-          <span class="store-price">$</span>
-        </div>
+        <span class="anchor-price">$$</span>
       </div>
     </div>
-  </section>
 
-  <!-- DIRECTORY -->
-  <section class="directory" id="directory">
-    <div class="section-label fade-in">Full Directory</div>
-    <h2 class="section-title fade-in">Shop by Category</h2>
-    <p class="section-sub fade-in">Over 36 tenants across four major categories — there's always something new to discover at Collier Commons.</p>
-    <div class="dir-cats fade-in">
-      <div class="dir-cat">
-        <div class="dir-cat-num">14</div>
-        <div class="dir-cat-name">Food & Drink</div>
-        <div class="dir-cat-desc">Restaurants, cafés, quick-service & bars</div>
-      </div>
-      <div class="dir-cat">
-        <div class="dir-cat-num">9</div>
-        <div class="dir-cat-name">Health & Beauty</div>
-        <div class="dir-cat-desc">Salons, wellness, pharmacy & personal care</div>
-      </div>
-      <div class="dir-cat">
-        <div class="dir-cat-num">1</div>
-        <div class="dir-cat-name">Jewelry</div>
-        <div class="dir-cat-desc">Fine jewelry & accessories</div>
-      </div>
-      <div class="dir-cat">
-        <div class="dir-cat-num">12</div>
-        <div class="dir-cat-name">Specialty & Other</div>
-        <div class="dir-cat-desc">Services, retail & specialty shops</div>
+    <div class="anchor-card">
+      <div class="anchor-top"><div class="anchor-icon">&#127978;</div><span class="anchor-status s-open">Open · Closes 10 PM</span></div>
+      <div class="anchor-name">Belk Outlet</div>
+      <div class="anchor-type">Outlet Store · Clothing, Home Goods &amp; More</div>
+      <div class="anchor-addr">2111 Collier Pkwy · 66,355 SF · (813) 909-8942</div>
+      <div class="anchor-footer">
+        <div class="anchor-rating">
+          <span class="anchor-stars">&#9733;&#9733;&#9733;&#9733;&#9734;</span>
+          <span class="anchor-rnum">4.0</span>
+          <span class="anchor-rcnt">(763)</span>
+        </div>
+        <span class="anchor-price">$$</span>
       </div>
     </div>
-  </section>
 
-  <!-- REVIEWS -->
-  <section class="reviews" id="reviews">
-    <div class="section-label fade-in">Guest Voices</div>
-    <h2 class="section-title fade-in">What Our Visitors Say</h2>
-
-    <div class="reviews-rating-banner fade-in">
-      <div class="rating-big">4.6</div>
-      <div>
-        <div class="rating-stars-row">★★★★★</div>
-        <div class="rating-count">Based on 1,198 Google reviews</div>
+    <div class="anchor-card">
+      <div class="anchor-top"><div class="anchor-icon">&#127859;</div><span class="anchor-status s-late">Open · Closes 11 PM</span></div>
+      <div class="anchor-name">Chili's Grill &amp; Bar</div>
+      <div class="anchor-type">Lively Tex-Mex &amp; American Restaurant</div>
+      <div class="anchor-addr">22629 FL-54</div>
+      <div class="anchor-footer">
+        <div class="anchor-rating">
+          <span class="anchor-stars">&#9733;&#9733;&#9733;&#9733;&#9734;</span>
+          <span class="anchor-rnum">4.1</span>
+          <span class="anchor-rcnt">(1,887)</span>
+        </div>
+        <span class="anchor-price">$10–20</span>
       </div>
-      <div class="rating-divider"></div>
-      <p class="rating-desc">
-        Consistently praised for friendly staff, a clean environment, and a convenient selection of everyday essentials and dining — Collier Commons is a trusted fixture of the Lutz community.
-      </p>
     </div>
 
-    <div class="reviews-grid fade-in">
-      <div class="review-card">
-        <span class="review-quote">"</span>
-        <p class="review-text">My Publix... always clean, staff goes above and beyond with customer service. Genuine employees — it is evident they are happy. Very refreshing making every visit joyful.</p>
-        <div class="review-footer">
-          <div class="reviewer-info">
-            <div class="reviewer-avatar" style="background:#e6f1fb;color:#185fa5;">DL</div>
-            <div>
-              <div class="reviewer-name">Deb Leonard</div>
-              <div class="reviewer-sub">Local Guide · 75 reviews</div>
-            </div>
+    <div class="anchor-card">
+      <div class="anchor-top"><div class="anchor-icon">&#128138;</div><span class="anchor-status s-midnight">Open · Closes 12 AM</span></div>
+      <div class="anchor-name">Walgreens</div>
+      <div class="anchor-type">Pharmacy, Health &amp; Beauty Essentials</div>
+      <div class="anchor-addr">22829 FL-54 · (813) 949-0464</div>
+      <div class="anchor-footer">
+        <div class="anchor-rating">
+          <span class="anchor-stars">&#9733;&#9733;&#9734;&#9734;&#9734;</span>
+          <span class="anchor-rnum">2.4</span>
+          <span class="anchor-rcnt">(220)</span>
+        </div>
+        <span class="anchor-price">$$</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FULL DIRECTORY -->
+<section class="directory" id="directory">
+  <div class="eyebrow eyebrow-gold fade">Full Tenant Directory</div>
+  <h2 class="section-title light fade">Every Store, Every Service</h2>
+  <p class="section-sub light fade">Over 30 tenants across dining, health &amp; beauty, financial services, specialty retail, and more.</p>
+
+  <div class="dir-cat-summary fade">
+    <div class="dir-sum-cell">
+      <div class="dir-sum-num">14</div>
+      <div class="dir-sum-label">Food &amp; Drink</div>
+      <div class="dir-sum-desc">Restaurants, fast food, desserts &amp; beverages</div>
+    </div>
+    <div class="dir-sum-cell">
+      <div class="dir-sum-num">9</div>
+      <div class="dir-sum-label">Health &amp; Beauty</div>
+      <div class="dir-sum-desc">Salons, wellness, pharmacy &amp; care</div>
+    </div>
+    <div class="dir-sum-cell">
+      <div class="dir-sum-num">1</div>
+      <div class="dir-sum-label">Jewelry</div>
+      <div class="dir-sum-desc">Fine jewelry &amp; custom designs</div>
+    </div>
+    <div class="dir-sum-cell">
+      <div class="dir-sum-num">12</div>
+      <div class="dir-sum-label">Services &amp; Retail</div>
+      <div class="dir-sum-desc">Financial, tutoring, dry cleaning &amp; more</div>
+    </div>
+  </div>
+
+  <div class="dir-cats-bar fade" id="dirCatBar">
+    <button class="dir-cat-btn active" data-cat="all">All Tenants</button>
+    <button class="dir-cat-btn" data-cat="food">Food &amp; Drink</button>
+    <button class="dir-cat-btn" data-cat="health">Health &amp; Beauty</button>
+    <button class="dir-cat-btn" data-cat="financial">Financial</button>
+    <button class="dir-cat-btn" data-cat="services">Services &amp; Retail</button>
+  </div>
+
+  <div class="dir-grid" id="dirGrid"></div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews" id="reviews">
+  <div class="eyebrow fade">Guest Voices</div>
+  <h2 class="section-title fade">What Visitors Are Saying</h2>
+
+  <div class="reviews-banner fade">
+    <div class="rev-big">4.6</div>
+    <div>
+      <div class="rev-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <div class="rev-count">Based on 1,198 Google reviews</div>
+    </div>
+    <div class="rev-divider"></div>
+    <p class="rev-desc">Consistently praised for exceptional staff, immaculate cleanliness, and a convenient selection of dining and essential retail — Collier Commons is a trusted fixture of the Land O' Lakes and Lutz community.</p>
+  </div>
+
+  <div class="reviews-grid fade">
+    <div class="review-card">
+      <span class="rv-quote">"</span>
+      <p class="rv-text">My Publix — always clean, staff goes above and beyond with customer service. Genuine employees, it is evident they are happy. Very refreshing making every visit joyful.</p>
+      <div class="rv-footer">
+        <div class="rv-info">
+          <div class="rv-avatar" style="background:#e6f1fb;color:#185fa5;">DL</div>
+          <div><div class="rv-name">Deb Leonard</div><div class="rv-sub">Local Guide · 75 reviews</div></div>
+        </div>
+        <span class="rv-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+      </div>
+    </div>
+    <div class="review-card">
+      <span class="rv-quote">"</span>
+      <p class="rv-text">This place has a great parking lot and a ton of great stores. The best of all is Publix where everybody flocks in. I also love Moe's for some good quick burritos.</p>
+      <div class="rv-footer">
+        <div class="rv-info">
+          <div class="rv-avatar" style="background:#eaf3de;color:#3b6d11;">BW</div>
+          <div><div class="rv-name">Ben Woodson</div><div class="rv-sub">Local Guide · 52 reviews</div></div>
+        </div>
+        <span class="rv-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+      </div>
+    </div>
+    <div class="review-card">
+      <span class="rv-quote">"</span>
+      <p class="rv-text">Lots of good food options. Parking is a bit tight on the side but manageable. Of course there is a Publix to boot — it truly anchors the whole center.</p>
+      <div class="rv-footer">
+        <div class="rv-info">
+          <div class="rv-avatar" style="background:#faeeda;color:#854f0b;">DB</div>
+          <div><div class="rv-name">Doug Baldwin</div><div class="rv-sub">Local Guide · 1,735 reviews</div></div>
+        </div>
+        <span class="rv-stars">&#9733;&#9733;&#9733;&#9733;&#9734;</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VISIT -->
+<section class="visit" id="visit">
+  <div class="eyebrow fade">Plan Your Visit</div>
+  <h2 class="section-title fade">We're Always Open</h2>
+  <p class="section-sub fade">Everything you need to know before heading our way.</p>
+  <div class="visit-layout fade">
+    <div class="visit-facts">
+      <div class="vf-cell">
+        <div class="vf-label">Address</div>
+        <div class="vf-val">2121 Collier Pkwy</div>
+        <div class="vf-sub">Land O' Lakes, FL 34639</div>
+      </div>
+      <div class="vf-cell">
+        <div class="vf-label">Status</div>
+        <div class="vf-val" style="color:#1e9660;">Open Now</div>
+        <div class="vf-sub">Most stores close 10 PM</div>
+      </div>
+      <div class="vf-cell">
+        <div class="vf-label">Late Night Options</div>
+        <div class="vf-val">Until Midnight</div>
+        <div class="vf-sub">Walgreens, Greenland Grill &amp; Liquors</div>
+      </div>
+      <div class="vf-cell">
+        <div class="vf-label">Parking</div>
+        <div class="vf-val">Free &amp; Ample</div>
+        <div class="vf-sub">Surface lots throughout the center</div>
+      </div>
+      <div class="vf-cell">
+        <div class="vf-label">Total Size</div>
+        <div class="vf-val">178,142 SF</div>
+        <div class="vf-sub">Managed by Crossman &amp; Company</div>
+      </div>
+      <div class="vf-cell">
+        <div class="vf-label">Daily Traffic</div>
+        <div class="vf-val">78,700 VPD</div>
+        <div class="vf-sub">SR-54 &amp; Collier Pkwy intersection</div>
+      </div>
+      <div class="vf-cell">
+        <div class="vf-label">Overall Rating</div>
+        <div class="vf-val">4.6 &#9733;</div>
+        <div class="vf-sub">Based on 1,198 Google reviews</div>
+      </div>
+      <div class="vf-cell">
+        <div class="vf-label">Leasing Inquiries</div>
+        <div class="vf-val">(813) 210-7509</div>
+        <div class="vf-sub">Sandra Woodworth · Crossman &amp; Co.</div>
+      </div>
+    </div>
+    <div class="visit-cta">
+      <div class="visit-cta-sub">Get Directions</div>
+      <h3>Find Us in Land O' Lakes</h3>
+      <p>Located at the high-traffic, signalized intersection of SR-54 and Collier Parkway — easy to reach from Lutz, Wesley Chapel, and throughout the North Tampa Bay area.</p>
+      <a class="cta-btn" href="https://maps.google.com/?q=2121+Collier+Pkwy+Land+O+Lakes+FL+34639" target="_blank">Open in Google Maps &#8594;</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Collier <span>Commons</span></div>
+  <div class="footer-mid">2121 Collier Pkwy &middot; Land O' Lakes, FL 34639<br>A community retail destination in North Tampa Bay</div>
+  <div class="footer-right">Open Daily &middot; Most Stores 10&ndash;11 PM<br>Managed by Crossman &amp; Company</div>
+</footer>
+
+<script>
+  const tenants = [
+    { name:"Publix Super Market",            type:"Supermarket",                    cat:"food",      rating:4.6, reviews:2484, open:true,  hours:"Closes 10 PM",    addr:"2121 Collier Pkwy" },
+    { name:"Village Inn",                    type:"Breakfast Restaurant",           cat:"food",      rating:4.2, reviews:2229, open:true,  hours:"Closes 10 PM",    addr:"22601 FL-54" },
+    { name:"Chili's Grill & Bar",            type:"Tex-Mex & American Restaurant",  cat:"food",      rating:4.1, reviews:1887, open:true,  hours:"Closes 11 PM",    addr:"22629 FL-54" },
+    { name:"Sonic Drive-In",                 type:"Fast Food",                      cat:"food",      rating:3.5, reviews:1021, open:true,  hours:"Closes 11 PM",    addr:"2235 Collier Pkwy" },
+    { name:"Greenland Grill",                type:"Mediterranean / Middle Eastern", cat:"food",      rating:4.6, reviews:610,  open:true,  hours:"Closes 12 AM",    addr:"2205 Collier Pkwy" },
+    { name:"Jersey Mike's Subs",             type:"Sandwich Shop",                  cat:"food",      rating:4.2, reviews:487,  open:true,  hours:"Closes 9 PM",     addr:"2081 Collier Pkwy" },
+    { name:"Moe's Southwest Grill",          type:"Mexican / Burritos",             cat:"food",      rating:3.6, reviews:453,  open:true,  hours:"Closes 10 PM",    addr:"2087 Collier Pkwy" },
+    { name:"Little Caesars Pizza",           type:"Pizza Chain",                    cat:"food",      rating:3.5, reviews:380,  open:true,  hours:"Closes 10 PM",    addr:"2099 Collier Pkwy" },
+    { name:"China Wok",                      type:"Chinese Restaurant",             cat:"food",      rating:3.9, reviews:370,  open:false, hours:"Opens 11 AM Tue", addr:"2143 Collier Pkwy" },
+    { name:"Ginza Sushi",                    type:"Japanese / Sushi",               cat:"food",      rating:4.1, reviews:277,  open:true,  hours:"Closes 9:30 PM",  addr:"2215 Collier Pkwy" },
+    { name:"Planet Smoothie",                type:"Juice & Smoothie Bar",           cat:"food",      rating:4.7, reviews:206,  open:true,  hours:"Closes 9 PM",     addr:"2209 Collier Pkwy" },
+    { name:"The Peach Cobbler Factory",      type:"Dessert Shop",                   cat:"food",      rating:4.7, reviews:169,  open:true,  hours:"Closes 10 PM",    addr:"2141 Collier Pkwy" },
+    { name:"Starbucks",                      type:"Coffee & Cafe",                  cat:"food",      rating:null,reviews:null, open:true,  hours:"See location",    addr:"22711 FL-54" },
+    { name:"ZENSHI Handcrafted Sushi",       type:"Japanese Restaurant",            cat:"food",      rating:null,reviews:null, open:false, hours:"Opens 9 AM Tue",  addr:"2121 Collier Pkwy" },
+    { name:"Poshe Nail Lounge",              type:"Nail Salon",                     cat:"health",    rating:4.5, reviews:769,  open:false, hours:"Opens 9:30 AM Tue",addr:"2119 Collier Pkwy" },
+    { name:"The Pampered Peach",             type:"Waxing & Beauty Service",        cat:"health",    rating:4.9, reviews:225,  open:false, hours:"Opens 9 AM Tue",  addr:"2089 Collier Pkwy" },
+    { name:"Walgreens",                      type:"Pharmacy & Drug Store",          cat:"health",    rating:2.4, reviews:220,  open:true,  hours:"Closes 12 AM",    addr:"22829 FL-54" },
+    { name:"Tampa Elite Weight Loss",        type:"Weight Loss & Wellness Clinic",  cat:"health",    rating:5.0, reviews:47,   open:false, hours:"Opens 10 AM Tue", addr:"1845 Collier Pkwy Ste D" },
+    { name:"Great Expressions Dental",       type:"Dental Office",                  cat:"health",    rating:null,reviews:null, open:false, hours:"See location",    addr:"2109 Collier Pkwy" },
+    { name:"The Joint Chiropractic",         type:"Chiropractic Care",              cat:"health",    rating:null,reviews:null, open:false, hours:"See location",    addr:"2213 Collier Pkwy" },
+    { name:"Hair Cuttery",                   type:"Hair Salon",                     cat:"health",    rating:null,reviews:null, open:false, hours:"See location",    addr:"2103 Collier Pkwy" },
+    { name:"Gulfside Healthcare Services",   type:"Healthcare & Home Health",       cat:"health",    rating:null,reviews:null, open:false, hours:"Opens 8 AM Tue",  addr:"2061 Collier Pkwy" },
+    { name:"Franklin Jewelers",              type:"Fine Jewelry Store",             cat:"jewelry",   rating:4.9, reviews:98,   open:false, hours:"Opens 10 AM Tue", addr:"2153 Collier Pkwy" },
+    { name:"Achieva Credit Union",           type:"Credit Union",                   cat:"financial", rating:4.5, reviews:108,  open:false, hours:"Opens 9 AM Tue",  addr:"2115 Collier Pkwy" },
+    { name:"Wells Fargo Bank",               type:"Bank",                           cat:"financial", rating:2.6, reviews:57,   open:false, hours:"Opens 9 AM Tue",  addr:"22735 FL-54" },
+    { name:"Regions Bank",                   type:"Bank",                           cat:"financial", rating:3.6, reviews:30,   open:false, hours:"Opens 9 AM Tue",  addr:"22645 FL-54" },
+    { name:"TD Bank",                        type:"Bank",                           cat:"financial", rating:3.5, reviews:23,   open:false, hours:"Opens 9 AM Tue",  addr:"22711 FL-54" },
+    { name:"Fifth Third Bank",               type:"Bank",                           cat:"financial", rating:null,reviews:null, open:false, hours:"Opens 9 AM Tue",  addr:"22850 SR-54" },
+    { name:"H&R Block",                      type:"Tax Preparation Service",        cat:"services",  rating:4.5, reviews:158,  open:false, hours:"Opens 9 AM Tue",  addr:"2137 Collier Pkwy" },
+    { name:"KnowledgePoints Tutoring",       type:"Tutoring Center",                cat:"services",  rating:5.0, reviews:125,  open:false, hours:"Opens 11:30 AM Tue",addr:"2201 Collier Pkwy" },
+    { name:"World Champion Center (WCC)",    type:"Martial Arts / Taekwondo",       cat:"services",  rating:4.6, reviews:183,  open:false, hours:"Opens 2 PM Tue",  addr:"2133 Collier Pkwy" },
+    { name:"Quality Plus Cleaners",          type:"Dry Cleaner",                    cat:"services",  rating:4.7, reviews:67,   open:false, hours:"Opens 7 AM Tue",  addr:"2219 Collier Pkwy" },
+    { name:"Land O' Lakes Liquors & Cigars", type:"Liquor Store",                   cat:"services",  rating:4.8, reviews:136,  open:true,  hours:"Closes 12 AM",    addr:"2095 Collier Pkwy" },
+    { name:"Belk Outlet",                    type:"Outlet Store",                   cat:"services",  rating:4.0, reviews:763,  open:false, hours:"Opens 10 AM Tue", addr:"2111 Collier Pkwy" },
+    { name:"Hoffman Business Services",      type:"Accounting & Business Services", cat:"services",  rating:5.0, reviews:3,    open:false, hours:"Opens 9 AM Tue",  addr:"1851 Old Collier Pkwy" },
+    { name:"Florida MV Express Kiosk",       type:"DMV / Motor Vehicle Services",   cat:"services",  rating:5.0, reviews:1,    open:true,  hours:"Closes 10 PM",    addr:"2121 Collier Pkwy" },
+  ];
+
+  function renderDir(cat) {
+    const grid = document.getElementById('dirGrid');
+    const list = cat === 'all' ? tenants : tenants.filter(t => t.cat === cat);
+    grid.innerHTML = list.map(t => `
+      <div class="dir-card">
+        <div class="dir-card-name">${t.name}</div>
+        <div class="dir-card-type">${t.type} &middot; ${t.addr}</div>
+        <div class="dir-card-meta">
+          <div class="dir-card-rating">
+            ${t.rating
+              ? `<span class="dir-card-stars">&#9733;</span> ${t.rating} <span style="opacity:.45">(${t.reviews.toLocaleString()})</span>`
+              : '<span style="opacity:.3">No rating yet</span>'}
           </div>
-          <div class="review-stars-small">★★★★★</div>
+          <span class="${t.open ? 'dir-status-open' : 'dir-status-close'}">${t.open ? '&#9679; ' + t.hours : t.hours}</span>
         </div>
       </div>
-      <div class="review-card">
-        <span class="review-quote">"</span>
-        <p class="review-text">This place has a great parking lot and a ton of great stores. The best of all is Publix. I also love stopping at Moe's for some quick, great burritos.</p>
-        <div class="review-footer">
-          <div class="reviewer-info">
-            <div class="reviewer-avatar" style="background:#eaf3de;color:#3b6d11;">BW</div>
-            <div>
-              <div class="reviewer-name">Ben Woodson</div>
-              <div class="reviewer-sub">Local Guide · 52 reviews</div>
-            </div>
-          </div>
-          <div class="review-stars-small">★★★★★</div>
-        </div>
-      </div>
-      <div class="review-card">
-        <span class="review-quote">"</span>
-        <p class="review-text">Lots of good food options. Parking is a bit tight on the side but very manageable. Of course there's a Publix — the crown jewel of the center.</p>
-        <div class="review-footer">
-          <div class="reviewer-info">
-            <div class="reviewer-avatar" style="background:#faeeda;color:#854f0b;">DB</div>
-            <div>
-              <div class="reviewer-name">Doug Baldwin</div>
-              <div class="reviewer-sub">Local Guide · 1,735 reviews</div>
-            </div>
-          </div>
-          <div class="review-stars-small">★★★★☆</div>
-        </div>
-      </div>
-    </div>
-  </section>
+    `).join('');
+  }
 
-  <!-- VISIT -->
-  <section class="visit" id="visit">
-    <div class="section-label fade-in">Plan Your Visit</div>
-    <h2 class="section-title fade-in">We're Always Open</h2>
-    <p class="section-sub fade-in">Everything you need to know before you head our way.</p>
-    <div class="visit-grid fade-in">
-      <div class="visit-cards">
-        <div class="visit-card">
-          <div class="visit-card-label">Location</div>
-          <div class="visit-card-value">Collier Pkwy<br>Lutz, FL 33549</div>
-        </div>
-        <div class="visit-card">
-          <div class="visit-card-label">Status</div>
-          <div class="visit-card-value" style="color:#22a96d;">Open Now</div>
-          <div class="visit-card-sub">Closes 10 PM tonight</div>
-        </div>
-        <div class="visit-card">
-          <div class="visit-card-label">Dining Hours</div>
-          <div class="visit-card-value">Until 11 PM</div>
-          <div class="visit-card-sub">Chili's & Sonic open late</div>
-        </div>
-        <div class="visit-card">
-          <div class="visit-card-label">Parking</div>
-          <div class="visit-card-value">Free & Ample</div>
-          <div class="visit-card-sub">Multiple lots available</div>
-        </div>
-        <div class="visit-card">
-          <div class="visit-card-label">Overall Rating</div>
-          <div class="visit-card-value">4.6 ★</div>
-          <div class="visit-card-sub">1,198 Google reviews</div>
-        </div>
-        <div class="visit-card">
-          <div class="visit-card-label">Total Tenants</div>
-          <div class="visit-card-value">36+</div>
-          <div class="visit-card-sub">Across 4 categories</div>
-        </div>
-      </div>
-      <div class="visit-cta">
-        <div class="visit-cta-label">Get Directions</div>
-        <h3>Come See Us in Lutz</h3>
-        <p>Located conveniently on Collier Parkway, we're easy to find and even easier to love. Ample parking, friendly staff, and everything you need — all in one place.</p>
-        <a href="https://maps.google.com/?q=Collier+Commons+Lutz+FL" target="_blank">
-          Open in Google Maps →
-        </a>
-      </div>
-    </div>
-  </section>
+  renderDir('all');
 
-  <!-- FOOTER -->
-  <footer>
-    <div class="footer-logo">Collier <span>Commons</span></div>
-    <div class="footer-info">
-      Collier Pkwy · Lutz, FL 33549<br>
-      A premier community shopping destination
-    </div>
-    <div class="footer-hours">
-      Open Daily<br>
-      Most stores close 10–11 PM
-    </div>
-  </footer>
+  document.getElementById('dirCatBar').addEventListener('click', e => {
+    const btn = e.target.closest('.dir-cat-btn');
+    if (!btn) return;
+    document.querySelectorAll('.dir-cat-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderDir(btn.dataset.cat);
+  });
 
-  <script>
-    // Fade-in on scroll
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-        }
-      });
-    }, { threshold: 0.12 });
-
-    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
-
-    // Staggered children animation for grids
-    document.querySelectorAll('.stores-grid, .dir-cats, .reviews-grid, .visit-cards').forEach(grid => {
-      const children = grid.children;
-      Array.from(children).forEach((child, i) => {
-        child.style.transitionDelay = `${i * 80}ms`;
-        child.classList.add('fade-in');
-        observer.observe(child);
-      });
-    });
-  </script>
-
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade').forEach(el => io.observe(el));
+</script>
 </body>
 </html>
